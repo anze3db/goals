@@ -8,6 +8,7 @@ a metric from a source and a yearly target. Goals nothing can measure get a Log 
 - **Year** (`/year/`): one square per day per goal, with streaks
 - **Report** (`/u/<username>/<year>/`): a shareable year report, public once you turn it on in Settings
 - **Sources** (`/sources/`): connect services, sync now, webhook URLs
+- **Weekly email**: every Monday at 07:00, how last week went per goal, with what was captured. Turn it on in Settings
 - **Archive** (`/archive/`): the old hand-filled monthly boards, read-only
 
 ## Dev set up
@@ -47,6 +48,12 @@ uv run python manage.py import_apple_health export.zip --source "Apple Health" -
 It stores one total per day on the webhook source, under the same ids the daily Shortcut post uses, so re-running it or
 posting the same day later replaces the total instead of adding to it. iPhone and Watch both record the same steps; the
 import keeps the larger device total per day, which comes close to what the Health app shows.
+
+## Email
+
+The weekly email goes out through `EMAIL_URL` (e.g. `smtp+tls://user:password@smtp.example.com:587`) from
+`DEFAULT_FROM_EMAIL`, with links to `SITE_URL`. Without `EMAIL_URL` it is printed to the worker's console.
+Settings → "Preview last week's email" shows it in the browser.
 
 ## Deploying
 

@@ -1,0 +1,20 @@
+{% autoescape off %}Week {{ d.week_number }} · {{ d.range_label }}
+
+{{ d.headline }}
+
+{{ d.activity_count }} entr{{ d.activity_count|pluralize:"y,ies" }} on {{ d.active_days }} of 7 days. {{ d.moved_count }} of {{ d.goal_count }} goal{{ d.goal_count|pluralize }} moved. {{ d.year_percent }}% of {{ d.end.year }} is behind you.
+{% for section in d.sections %}{% if section.group %}
+{{ section.group.name|upper }}
+{% endif %}
+{% for w in section.goals %}{{ w.goal.name }} — {{ w.chip }}
+  {{ w.big_number }} {{ w.big_suffix }} · this week {{ w.gained }} (week before {{ w.previous }}){% if w.status_changed %} · {{ w.change_label }}{% endif %}
+  {{ w.summary }}
+{% endfor %}{% endfor %}{% if d.notable %}
+THIS WEEK
+{% for n in d.notable %}{{ n.day }}  {{ n.title }}{% if n.value %} ({{ n.value }}){% endif %}{% if n.url %}
+       {{ n.url }}{% endif %}
+{% endfor %}{% endif %}
+{{ site_url }}{{ dashboard_path }}
+
+Turn these emails off in Settings: {{ site_url }}{{ settings_path }}
+{% endautoescape %}

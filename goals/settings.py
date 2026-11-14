@@ -30,6 +30,8 @@ env = environ.Env(
     TIME_ZONE=(str, "UTC"),
     STRAVA_CLIENT_ID=(str, ""),
     STRAVA_CLIENT_SECRET=(str, ""),
+    SITE_URL=(str, "http://localhost:8000"),
+    DEFAULT_FROM_EMAIL=(str, "Goals <goals@localhost>"),
 )
 
 environ.Env.read_env(BASE_DIR / ".env")
@@ -191,8 +193,28 @@ POTATOQ = {
     "beat_schedule": {
         # Daily, in TIME_ZONE: early enough to have the previous day complete before the morning
         "sync-sources": {"task": "tracker.tasks.sync_all_sources", "schedule": "0 5 * * *"},
+        # Mondays, after the sync has brought in Sunday
+        "weekly-email": {"task": "tracker.tasks.send_weekly_emails", "schedule": "0 7 * * 1"},
     },
 }
+
+# Absolute links in emails
+SITE_URL = env("SITE_URL")
+
+# smtp+tls://user:password@smtp.example.com:587, see django-environ's email_url. Printed to the console by default.
+_email = env.email_url("EMAIL_URL", default="consolemail://")
+MAILERS = {"default": {"BACKEND": _email["EMAIL_BACKEND"]}}
+if _email.get("EMAIL_HOST"):
+    MAILERS["default"]["OPTIONS"] = {
+        "host": _email["EMAIL_HOST"],
+        "port": _email["EMAIL_PORT"],
+        "username": _email["EMAIL_HOST_USER"],
+        "password": _email["EMAIL_HOST_PASSWORD"],
+        "use_tls": _email.get("EMAIL_USE_TLS", False),
+        "use_ssl": _email.get("EMAIL_USE_SSL", False),
+    }
+DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL")
+SERVER_EMAIL = DEFAULT_FROM_EMAIL
 
 # https://www.strava.com/settings/api, callback domain = the site's domain
 STRAVA_CLIENT_ID = env("STRAVA_CLIENT_ID")

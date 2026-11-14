@@ -16,8 +16,31 @@
             <label for="public_report">Anyone with the link can see my year report</label>
         </div>
         <p class="sub">{{ report_url }}</p>
+        <h2>Weekly email</h2>
+        <div class="field">
+            <label for="email">Email</label>
+            <input id="email"
+                   type="email"
+                   name="email"
+                   value="{{ user.email }}"
+                   autocomplete="email" />
+        </div>
+        <div class="field check">
+            <input id="weekly_email"
+                   type="checkbox"
+                   name="weekly_email"
+                   {% if user.weekly_email %}checked{% endif %} />
+            <label for="weekly_email">Every Monday morning, email me how last week went</label>
+        </div>
+        <p class="sub">
+            <a href="{% url 'weekly_email_preview' %}" target="_blank">Preview last week's email</a>
+        </p>
         <div class="actions">
             <button type="submit" class="btn primary">Save</button>
         </div>
+    </form>
+    <form method="post" action="{% url 'weekly_email_send' %}" class="actions">
+        {% csrf_token %}
+        <button type="submit" class="btn">Send me last week's email now</button>
     </form>
 {% endblock content %}

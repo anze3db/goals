@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="color-scheme" content="light">
+        <meta name="supported-color-schemes" content="light">
+        <title>{{ d.subject }}</title>
+        <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Geist+Mono:wght@400;500&display=swap"
+              rel="stylesheet">
+        <style>
+            body { margin: 0; padding: 0; }
+            a { color: #0B0B0C; }
+            @media (max-width: 620px) {
+                .shell { padding: 20px 12px !important; }
+                .pad { padding-left: 20px !important; padding-right: 20px !important; }
+                .hero { font-size: 30px !important; }
+                .days { display: none !important; }
+            }
+        </style>
+    </head>
+    <body style="margin:0;padding:0;background:#F4F2EE;">
+        <div style="display:none;max-height:0;overflow:hidden;opacity:0;">
+            {{ d.headline }} {{ d.activity_count }} entr{{ d.activity_count|pluralize:"y,ies" }} on {{ d.active_days }} of 7 days.
+        </div>
+        <table role="presentation"
+               width="100%"
+               cellpadding="0"
+               cellspacing="0"
+               border="0"
+               style="background:#F4F2EE;">
+            <tr>
+                <td class="shell" align="center" style="padding:32px 16px;">
+                    <table role="presentation"
+                           width="600"
+                           cellpadding="0"
+                           cellspacing="0"
+                           border="0"
+                           style="width:100%;max-width:600px;font-family:'Bricolage Grotesque',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:#0B0B0C;">
+                        <tr>
+                            <td class="pad"
+                                style="padding:0 32px 18px;font-family:'Geist Mono',ui-monospace,Menlo,Consolas,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#55595F;">
+                                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                                    <tr>
+                                        <td style="font-family:'Geist Mono',ui-monospace,Menlo,Consolas,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#55595F;">
+                                            <span style="color:#D9441F;">●</span>&nbsp; Goals · Week {{ d.week_number }}
+                                        </td>
+                                        <td align="right"
+                                            style="font-family:'Geist Mono',ui-monospace,Menlo,Consolas,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#55595F;">
+                                            {{ d.range_label }}
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="pad"
+                                style="background:#0B0B0C;border-radius:18px 18px 0 0;padding:36px 32px 30px;color:#F4F2EE;">
+                                <div style="font-family:'Geist Mono',ui-monospace,Menlo,Consolas,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#9A9DA3;">
+                                    {% if d.user.first_name %}{{ d.user.first_name }}, here's{% else %}Here's{% endif %} your week
+                                </div>
+                                <div class="hero"
+                                     style="font-size:36px;line-height:1.1;font-weight:700;letter-spacing:-.02em;margin-top:10px;color:#F4F2EE;">
+                                    {{ d.headline }}
+                                </div>
+                                {% for w in d.done_this_week %}
+                                    <div style="margin-top:14px;font-size:15px;color:#F4F2EE;">
+                                        <span style="color:#7FD4A0;">✓</span>&nbsp; Finished <strong>{{ w.goal.name }}</strong> on {{ w.progress.completed_on|date:"l" }}.
+                                    </div>
+                                {% endfor %}
+                                <table role="presentation"
+                                       width="100%"
+                                       cellpadding="0"
+                                       cellspacing="0"
+                                       border="0"
+                                       style="margin-top:22px;">
+                                    <tr>
+                                        <td style="height:6px;background:#2B2E33;border-radius:3px;">
+                                            <div style="width:{{ d.year_percent }}%;height:6px;background:#D9441F;border-radius:3px;font-size:0;line-height:0;">
+                                                &nbsp;
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding-top:8px;font-family:'Geist Mono',ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:#9A9DA3;">
+                                            {{ d.year_percent }}% of {{ d.end.year }} is behind you
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="pad"
+                                style="background:#FFFFFF;padding:22px 32px;border-bottom:1px solid #E6E4DF;">
+                                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                                    <tr>
+                                        <td class="stat" width="33%" valign="top" style="padding-right:12px;">
+                                            <div style="font-size:30px;font-weight:700;letter-spacing:-.02em;">{{ d.activity_count }}</div>
+                                            <div style="font-size:13px;color:#55595F;">entr{{ d.activity_count|pluralize:"y,ies" }} captured</div>
+                                        </td>
+                                        <td class="stat"
+                                            width="33%"
+                                            valign="top"
+                                            style="padding:0 12px;border-left:1px solid #E6E4DF;">
+                                            <div style="font-size:30px;font-weight:700;letter-spacing:-.02em;">
+                                                {{ d.active_days }}<span style="font-size:16px;color:#9A9DA3;"> / 7</span>
+                                            </div>
+                                            <div style="font-size:13px;color:#55595F;">active days</div>
+                                        </td>
+                                        <td class="stat"
+                                            width="33%"
+                                            valign="top"
+                                            style="padding-left:12px;border-left:1px solid #E6E4DF;">
+                                            <div style="font-size:30px;font-weight:700;letter-spacing:-.02em;">
+                                                {{ d.moved_count }}<span style="font-size:16px;color:#9A9DA3;"> / {{ d.goal_count }}</span>
+                                            </div>
+                                            <div style="font-size:13px;color:#55595F;">goals moved</div>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                        {% for section in d.sections %}
+                            {% if section.group %}
+                                <tr>
+                                    <td class="pad"
+                                        style="background:#FFFFFF;padding:26px 32px 0;font-family:'Geist Mono',ui-monospace,Menlo,Consolas,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#55595F;">
+                                        {{ section.group.name }}
+                                    </td>
+                                </tr>
+                            {% endif %}
+                            {% for w in section.goals %}
+                                <tr>
+                                    <td class="pad" style="background:#FFFFFF;padding:22px 32px;">
+                                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                                            <tr>
+                                                <td valign="top">
+                                                    <div style="font-size:19px;font-weight:700;letter-spacing:-.01em;line-height:1.25;">{{ w.goal.name }}</div>
+                                                    <div style="margin-top:6px;">
+                                                        <span style="display:inline-block;padding:3px 10px;border-radius:999px;background:{{ w.background }};color:{{ w.color }};font-family:'Geist Mono',ui-monospace,Menlo,Consolas,monospace;font-size:12px;font-weight:500;">{{ w.chip }}</span>
+                                                        {% if w.status_changed %}
+                                                            <span style="font-family:'Geist Mono',ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:#55595F;">&nbsp;was {{ w.change_label }}</span>
+                                                        {% endif %}
+                                                    </div>
+                                                </td>
+                                                <td class="days" valign="bottom" align="right" width="150">
+                                                    <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                                                        <tr>
+                                                            {% for day in w.days %}
+                                                                <td valign="bottom" style="padding:0 3px;height:36px;">
+                                                                    <div style="width:12px;height:{{ day.height }}px;background:{{ day.color }};border-radius:2px;font-size:0;line-height:0;">
+                                                                        &nbsp;
+                                                                    </div>
+                                                                </td>
+                                                            {% endfor %}
+                                                        </tr>
+                                                        <tr>
+                                                            {% for day in w.days %}
+                                                                <td align="center"
+                                                                    style="padding-top:4px;font-family:'Geist Mono',ui-monospace,Menlo,Consolas,monospace;font-size:10px;color:#9A9DA3;">
+                                                                    {{ day.initial }}
+                                                                </td>
+                                                            {% endfor %}
+                                                        </tr>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                        <table role="presentation"
+                                               width="100%"
+                                               cellpadding="0"
+                                               cellspacing="0"
+                                               border="0"
+                                               style="margin-top:14px;">
+                                            <tr>
+                                                <td valign="bottom">
+                                                    <span style="font-size:28px;font-weight:700;letter-spacing:-.02em;">{{ w.big_number }}</span>
+                                                    <span style="font-size:15px;color:#55595F;">{{ w.big_suffix }}</span>
+                                                </td>
+                                                <td valign="bottom"
+                                                    align="right"
+                                                    style="font-family:'Geist Mono',ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:#55595F;white-space:nowrap;">
+                                                    <span style="color:{% if w.moved %}#0B0B0C{% else %}#9A9DA3{% endif %};font-weight:500;">{{ w.gained }}</span> this week
+                                                </td>
+                                            </tr>
+                                        </table>
+                                        <table role="presentation"
+                                               width="100%"
+                                               cellpadding="0"
+                                               cellspacing="0"
+                                               border="0"
+                                               style="margin-top:10px;">
+                                            <tr>
+                                                <td style="height:8px;background:#EEEFF1;border-radius:4px;">
+                                                    <div style="width:{{ w.percent }}%;height:8px;background:{{ w.color }};border-radius:4px;font-size:0;line-height:0;">
+                                                        &nbsp;
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            {% if w.pace_percent %}
+                                                <tr>
+                                                    <td style="padding-top:3px;">
+                                                        <div style="margin-left:{{ w.pace_percent }}%;border-left:2px solid #0B0B0C;height:6px;font-size:0;line-height:0;">
+                                                            &nbsp;
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            {% endif %}
+                                        </table>
+                                        <div style="margin-top:8px;font-size:13px;color:#55595F;line-height:1.5;">
+                                            {{ w.summary }} · week before {{ w.previous }}
+                                            {% if w.pace_percent %}· <span style="color:#0B0B0C;">▏</span>pace{% endif %}
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="pad" style="background:#FFFFFF;padding:0 32px;">
+                                        <div style="border-top:1px solid #EEEFF1;font-size:0;line-height:0;">&nbsp;</div>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        {% endfor %}
+                        {% if d.notable %}
+                            <tr>
+                                <td class="pad" style="background:#FFFFFF;padding:26px 32px 8px;">
+                                    <div style="font-family:'Geist Mono',ui-monospace,Menlo,Consolas,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#55595F;">
+                                        This week
+                                    </div>
+                                    <table role="presentation"
+                                           width="100%"
+                                           cellpadding="0"
+                                           cellspacing="0"
+                                           border="0"
+                                           style="margin-top:10px;">
+                                        {% for n in d.notable %}
+                                            <tr>
+                                                <td valign="top"
+                                                    width="64"
+                                                    style="padding:9px 0;border-bottom:1px solid #EEEFF1;font-family:'Geist Mono',ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:#9A9DA3;white-space:nowrap;">
+                                                    {{ n.day }}
+                                                </td>
+                                                <td valign="top"
+                                                    style="padding:9px 0;border-bottom:1px solid #EEEFF1;font-size:15px;line-height:1.35;">
+                                                    {% if n.url %}
+                                                        <a href="{{ n.url }}" style="color:#0B0B0C;text-decoration:none;">{{ n.title }}</a>
+                                                    {% else %}
+                                                        {{ n.title }}
+                                                    {% endif %}
+                                                    <div style="font-size:12px;color:#9A9DA3;">{{ n.goal_name }}</div>
+                                                </td>
+                                                <td valign="top"
+                                                    align="right"
+                                                    style="padding:9px 0 9px 12px;border-bottom:1px solid #EEEFF1;font-family:'Geist Mono',ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:#55595F;white-space:nowrap;">
+                                                    {{ n.value }}
+                                                </td>
+                                            </tr>
+                                        {% endfor %}
+                                    </table>
+                                </td>
+                            </tr>
+                        {% endif %}
+                        <tr>
+                            <td class="pad"
+                                align="center"
+                                style="background:#FFFFFF;border-radius:0 0 18px 18px;padding:26px 32px 32px;">
+                                <a href="{{ site_url }}{{ dashboard_path }}"
+                                   style="display:inline-block;padding:12px 22px;border-radius:999px;background:#0B0B0C;color:#F4F2EE;font-size:15px;font-weight:500;text-decoration:none;">Open your dashboard →</a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td align="center"
+                                style="padding:20px 32px 0;font-size:12px;line-height:1.6;color:#9A9DA3;">
+                                Sent every Monday by Goals.
+                                <a href="{{ site_url }}{{ settings_path }}" style="color:#9A9DA3;">Turn these emails off</a>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+    </body>
+</html>
